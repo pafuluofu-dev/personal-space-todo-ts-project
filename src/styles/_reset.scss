@@ -1,0 +1,40 @@
+@use './tokens' as *;
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	min-width: 320px;
+	min-height: 100%;
+}
+
+body {
+	min-width: 320px;
+	min-height: 100vh;
+	margin: 0;
+	color: $color-ink;
+	font-family: $font-sans;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input {
+	font: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+	outline: 3px solid rgba($color-purple, 0.3);
+	outline-offset: 3px;
+}
+
+::selection {
+	color: $color-ink;
+	background: #e5dcff;
+}
