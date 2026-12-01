@@ -1,9 +1,29 @@
+import { useState } from 'react';
 import { useAppSelector } from '@/redux-hooks';
 import NewTodo from '@/features/Todo/NewTodo';
 import TodoList from '@/features/Todo/TodoList';
+import AsyncTodoList from '@/features/AsyncTodo/AsyncTodoList';
+import NewAsyncTodo from '@/features/AsyncTodo/NewAsyncTodo';
+import { selectAllTodos } from '@/features/Todo/todoSelectors';
+import { selectAsyncTodos } from '@/features/AsyncTodo/asyncTodoSelector';
 
 function App() {
-	const todos = useAppSelector((state) => state.todo);
+	const [mode, setMode] = useState<'standard' | 'async'>('standard');
+	const standardTodos = useAppSelector(selectAllTodos);
+	const asyncTodos = useAppSelector(selectAsyncTodos);
+	let todos = standardTodos;
+	let boardLabel = 'STANDARD / ON THE BOARD';
+	let taskList = <TodoList />;
+	let newTodoForm = <NewTodo />;
+
+	if (mode === 'async') {
+		todos = asyncTodos;
+		boardLabel = 'ASYNC / ON THE BOARD';
+		taskList = <AsyncTodoList />;
+		newTodoForm = <NewAsyncTodo />;
+	}
+
+	const taskWord = todos.length === 1 ? 'task' : 'tasks';
 
 	return (
 		<div className='app-shell'>
@@ -22,6 +42,29 @@ function App() {
 				</p>
 			</header>
 
+			<div className='mode-control'>
+				<span className='mode-control__label'>TASK MODE</span>
+				<div
+					className='mode-switch'
+					role='group'
+					aria-label='Choose task mode'>
+					<button
+						className={`mode-switch__button${mode === 'standard' ? ' mode-switch__button--active' : ''}`}
+						type='button'
+						aria-pressed={mode === 'standard'}
+						onClick={() => setMode('standard')}>
+						Standard
+					</button>
+					<button
+						className={`mode-switch__button${mode === 'async' ? ' mode-switch__button--active' : ''}`}
+						type='button'
+						aria-pressed={mode === 'async'}
+						onClick={() => setMode('async')}>
+						Async
+					</button>
+				</div>
+			</div>
+
 			<main
 				className='todo-workspace'
 				aria-label='Daily task board'>
@@ -30,7 +73,9 @@ function App() {
 					aria-labelledby='today-tasks-title'>
 					<div className='todo-panel__heading'>
 						<div>
-							<p className='todo-panel__eyebrow'>01 / ON THE BOARD</p>
+							<p className='todo-panel__eyebrow'>
+								{boardLabel}
+							</p>
 							<h2
 								className='todo-panel__title'
 								id='today-tasks-title'>
@@ -38,10 +83,10 @@ function App() {
 							</h2>
 						</div>
 						<span className='todo-count'>
-							{todos.length} {todos.length === 1 ? 'task' : 'tasks'}
+							{todos.length} {taskWord}
 						</span>
 					</div>
-					<TodoList />
+					{taskList}
 				</section>
 
 				<section
@@ -56,7 +101,7 @@ function App() {
 					<p className='todo-panel__hint'>
 						Write it down before it slips away.
 					</p>
-					<NewTodo />
+					{newTodoForm}
 				</section>
 			</main>
 

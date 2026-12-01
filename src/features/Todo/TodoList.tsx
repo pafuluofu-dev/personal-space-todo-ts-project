@@ -1,16 +1,18 @@
 import TodoItem from '@/components/ToDoItem';
-import { useAppDispatch, useAppSelector } from '@/redux-hooks';
+import { useAppDispatch } from '@/redux-hooks';
 import { removeTodo, toggleTodo } from '@/features/Todo/todoSlice';
+import { selectAllTodos } from './todoSelectors';
+import { useSelector } from 'react-redux';
 
 const TodoList = () => {
 	const dispatch = useAppDispatch();
-	const list = useAppSelector((state) => state.todo);
+	const list = useSelector(selectAllTodos);
 
-	return (
-		<ul
-			className='todo-list'
-			aria-label='Today tasks'>
-			{list.length === 0 ?
+	if (list.length === 0) {
+		return (
+			<ul
+				className='todo-list'
+				aria-label='Today tasks'>
 				<li className='todo-empty'>
 					<span
 						className='todo-empty__mark'
@@ -21,15 +23,22 @@ const TodoList = () => {
 						Add a task and it will show up here.
 					</span>
 				</li>
-			:	list.map((todo) => (
-					<TodoItem
-						key={todo.id}
-						{...todo}
-						onRemove={(id) => dispatch(removeTodo(id))}
-						onToggle={(id) => dispatch(toggleTodo(id))}
-					/>
-				))
-			}
+			</ul>
+		);
+	}
+
+	return (
+		<ul
+			className='todo-list'
+			aria-label='Today tasks'>
+			{list.map((todo) => (
+				<TodoItem
+					key={todo.id}
+					{...todo}
+					onRemove={(id) => dispatch(removeTodo(id))}
+					onToggle={(id) => dispatch(toggleTodo(id))}
+				/>
+			))}
 		</ul>
 	);
 };
