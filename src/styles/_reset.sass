@@ -6,6 +6,7 @@
 html
 	min-width: 320px
 	min-height: 100%
+	color-scheme: dark
 
 body
 	min-width: 320px
@@ -13,6 +14,7 @@ body
 	margin: 0
 	color: $color-ink
 	font-family: $font-sans
+	background: $color-page
 	-webkit-font-smoothing: antialiased
 	-moz-osx-font-smoothing: grayscale
 
@@ -25,9 +27,9 @@ button
 
 button:focus-visible,
 input:focus-visible
-	outline: 3px solid rgba($color-purple, 0.3)
+	outline: 2px solid $color-green
 	outline-offset: 3px
 
 ::selection
-	color: $color-ink
-	background: #e5dcff
+	color: $color-on-green
+	background: $color-green

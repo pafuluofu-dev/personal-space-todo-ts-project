@@ -1,84 +1,55 @@
 @use '../tokens' as *
 
 .app-shell
-	position: relative
-	isolation: isolate
 	display: flex
 	min-height: 100vh
 	flex-direction: column
 	align-items: center
 	justify-content: center
-	overflow: hidden
-	padding: 64px 20px 28px
-	background: radial-gradient(ellipse at 12% 10%, rgba($color-purple, 0.11), transparent 31rem), radial-gradient(ellipse at 90% 92%, rgba(#74c8b0, 0.13), transparent 28rem), $color-page
-
-	&::before,
-	&::after
-		position: absolute
-		z-index: -1
-		width: 310px
-		height: 310px
-		border: 1px solid rgba($color-purple, 0.08)
-		border-radius: 50%
-		content: ''
-		pointer-events: none
-
-	&::before
-		top: -210px
-		right: -115px
-		box-shadow: 0 0 0 28px rgba($color-purple, 0.025), 0 0 0 58px rgba($color-purple, 0.02)
-
-	&::after
-		bottom: -230px
-		left: -145px
-		width: 360px
-		height: 360px
-		border-color: rgba($color-green, 0.12)
-		box-shadow: 0 0 0 36px rgba($color-green, 0.025)
+	padding: 56px 20px 30px
 
 .todo-card
-	width: min(100%, 640px)
-	padding: clamp(28px, 6vw, 52px)
-	border: 1px solid rgba($color-white, 0.92)
-	border-radius: 30px
-	background: rgba($color-white, 0.9)
+	width: min(100%, 680px)
+	padding: clamp(27px, 5vw, 48px)
+	border: 1px solid $color-line
+	border-radius: 14px
+	background: $color-surface
 	box-shadow: $shadow-card
-	backdrop-filter: blur(18px)
 
 .todo-header
-	margin-bottom: 38px
+	margin-bottom: 40px
 
 	&__eyebrow
 		display: flex
 		align-items: center
-		gap: 9px
-		margin: 0 0 21px
+		gap: 10px
+		margin: 0 0 23px
 		color: $color-muted
-		font-size: 0.7rem
-		font-weight: 750
-		letter-spacing: 0.16em
+		font-family: $font-mono
+		font-size: 0.72rem
+		font-weight: 600
+		letter-spacing: 0.1em
 
 	&__spark
-		width: 8px
-		height: 8px
-		border-radius: 50%
-		background: $color-purple
-		box-shadow: 0 0 0 4px rgba($color-purple, 0.12)
+		width: 7px
+		height: 7px
+		border-radius: 1px
+		background: $color-green
 
 	&__title
 		margin: 0
-		font-size: clamp(2.35rem, 7vw, 3.5rem)
-		font-weight: 760
-		letter-spacing: -0.065em
-		line-height: 1.06
+		font-size: clamp(2.5rem, 7vw, 3.8rem)
+		font-weight: 650
+		letter-spacing: -0.055em
+		line-height: 1.04
 
 		span
-			color: $color-purple
+			color: $color-green
 
 	&__subtitle
-		margin: 17px 0 0
+		margin: 19px 0 0
 		color: $color-muted
-		font-size: 0.97rem
+		font-size: 0.95rem
 		line-height: 1.6
 
 .todo-section
@@ -87,87 +58,83 @@
 		align-items: center
 		justify-content: space-between
 		gap: 16px
-		margin-bottom: 17px
+		margin-bottom: 18px
 
 	&__title
 		margin: 0
-		font-size: 1.05rem
-		font-weight: 720
-		letter-spacing: -0.025em
+		font-size: 1.02rem
+		font-weight: 650
+		letter-spacing: -0.015em
 
 	&__hint
-		margin: 5px 0 0
+		margin: 6px 0 0
 		color: $color-muted
-		font-size: 0.8rem
+		font-size: 0.82rem
 
 .todo-count
 	display: inline-flex
 	min-height: 31px
 	align-items: center
 	padding: 0 12px
-	border: 1px solid #e8e2ff
-	border-radius: 999px
-	background: #f5f2ff
-	color: $color-purple-dark
-	font-size: 0.75rem
-	font-weight: 700
+	border: 1px solid $color-line
+	border-radius: 5px
+	background: $color-surface-raised
+	color: $color-green
+	font-family: $font-mono
+	font-size: 0.72rem
+	font-weight: 600
 	white-space: nowrap
 
 .todo-list
 	display: grid
-	gap: 10px
-	margin: 20px 0 0
+	gap: 8px
+	margin: 22px 0 0
 	padding: 0
 	list-style: none
 
 .todo-empty
 	display: flex
-	min-height: 150px
+	min-height: 142px
 	flex-direction: column
 	align-items: center
 	justify-content: center
-	padding: 22px
-	border: 1px dashed #ded9eb
-	border-radius: 18px
+	padding: 24px
+	border: 1px dashed $color-line
+	border-radius: 8px
 	color: $color-muted
 	text-align: center
 
 	&__icon
-		display: grid
-		width: 38px
-		height: 38px
-		place-items: center
-		margin-bottom: 12px
-		border-radius: 13px
-		background: $color-lilac
-		color: $color-purple
-		font-size: 1.15rem
+		width: 22px
+		height: 2px
+		margin-bottom: 16px
+		background: $color-green-dark
 
 	&__title
 		color: $color-ink
-		font-size: 0.9rem
-		font-weight: 700
+		font-size: 0.92rem
+		font-weight: 650
 
 	&__hint
-		margin-top: 5px
-		font-size: 0.8rem
+		margin-top: 7px
+		font-size: 0.82rem
 
 .counter-control
 	display: inline-flex
 	align-items: center
 	gap: 10px
-	margin-top: 23px
-	padding: 9px 13px
-	border: 1px solid rgba($color-white, 0.9)
-	border-radius: 999px
-	background: rgba($color-white, 0.58)
+	margin-top: 20px
+	padding: 8px 11px
+	border: 1px solid $color-line
+	border-radius: 6px
+	background: $color-surface
 	color: $color-muted
 	font-size: 0.75rem
-	transition: background 160ms ease, transform 160ms ease
+	transition: border-color 150ms ease, background 150ms ease
 
 	&:hover
-		transform: translateY(-1px)
-		background: $color-white
+		border-color: $color-green-dark
+		background: $color-surface-raised
 
 	&__label
 		color: $color-ink
@@ -175,40 +142,41 @@
 
 	&__value
 		display: grid
-		min-width: 23px
-		height: 23px
+		min-width: 22px
+		height: 22px
 		place-items: center
-		border-radius: 50%
-		background: $color-lilac
-		color: $color-purple-dark
-		font-weight: 750
+		border-radius: 4px
+		background: $color-green-soft
+		color: $color-green
+		font-family: $font-mono
+		font-weight: 600
 
 	&__action
 		font-size: 0.7rem
 
 .app-caption
-	margin: 16px 0 0
-	color: #9995a7
+	margin: 14px 0 0
+	color: $color-muted
 	font-size: 0.72rem
 	letter-spacing: 0.025em
 
 @media (max-width: 520px)
 	.app-shell
 		justify-content: flex-start
-		padding: 36px 14px 22px
+		padding: 30px 14px 22px
 
 	.todo-card
-		padding: 29px 21px
-		border-radius: 24px
+		padding: 27px 20px
+		border-radius: 11px
 
 	.todo-header
-		margin-bottom: 31px
+		margin-bottom: 34px
 
 		&__eyebrow
-			margin-bottom: 17px
+			margin-bottom: 19px
 
 		&__subtitle
-			max-width: 290px
+			max-width: 300px
 			font-size: 0.9rem
 
 @media (prefers-reduced-motion: reduce)

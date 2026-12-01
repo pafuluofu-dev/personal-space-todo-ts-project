@@ -49,17 +49,17 @@ function App() {
 							className='todo-header__spark'
 							aria-hidden='true'
 						/>
-						YOUR PERSONAL SPACE
+						TODAY / WORKING NOTES
 					</p>
 					<h1
 						className='todo-header__title'
 						id='page-title'>
-						Make room for
+						Keep today
 						<br />
-						<span>what matters.</span>
+						<span>within reach.</span>
 					</h1>
 					<p className='todo-header__subtitle'>
-						A little progress each day adds up to big things.
+						A short list for the things worth doing.
 					</p>
 				</header>
 
@@ -68,8 +68,8 @@ function App() {
 					aria-label='Your tasks'>
 					<div className='todo-section__heading'>
 						<div>
-							<h2 className='todo-section__title'>Today’s tasks</h2>
-							<p className='todo-section__hint'>One step at a time</p>
+							<h2 className='todo-section__title'>Today</h2>
+							<p className='todo-section__hint'>Start with the next thing.</p>
 						</div>
 						<span className='todo-count'>
 							{todos.length} {todos.length === 1 ? 'task' : 'tasks'}
@@ -89,12 +89,11 @@ function App() {
 							<li className='todo-empty'>
 								<span
 									className='todo-empty__icon'
-									aria-hidden='true'>
-									✦
-								</span>
-								<span className='todo-empty__title'>Your list is clear</span>
+									aria-hidden='true'
+								/>
+								<span className='todo-empty__title'>Nothing here yet</span>
 								<span className='todo-empty__hint'>
-									Add a task above to get started.
+									Add one thing you want to move forward.
 								</span>
 							</li>
 						:	todos.map((todo) => (
@@ -116,11 +115,11 @@ function App() {
 				className='counter-control'
 				type='button'
 				onClick={() => setCounter((currentCounter) => currentCounter + 1)}>
-				<span className='counter-control__label'>Little wins</span>
+				<span className='counter-control__label'>Small wins</span>
 				<span className='counter-control__value'>{counter}</span>
-				<span className='counter-control__action'>tap to count</span>
+				<span className='counter-control__action'>tap to mark one</span>
 			</button>
-			<p className='app-caption'>Made for calmer, more focused days.</p>
+			<p className='app-caption'>A clear place for today's work.</p>
 		</div>
 	);
 }

@@ -23,7 +23,7 @@ const NewTodoForm = ({ value, onChange, handleClick }: NewTodoFormProps) => {
 				<input
 					className='todo-form__input'
 					type='text'
-					placeholder='Add a task to your list...'
+					placeholder='Write down the next thing…'
 					aria-label='New todo'
 					value={value}
 					onChange={onChange}
@@ -32,7 +32,7 @@ const NewTodoForm = ({ value, onChange, handleClick }: NewTodoFormProps) => {
 			<button
 				className='todo-form__submit'
 				type='submit'>
-				<span>Add todo</span>
+				<span>Add task</span>
 				<span
 					className='todo-form__arrow'
 					aria-hidden='true'>

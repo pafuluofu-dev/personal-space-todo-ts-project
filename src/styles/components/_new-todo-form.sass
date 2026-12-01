@@ -2,34 +2,34 @@
 
 .todo-form
 	display: flex
-	gap: 10px
-	padding: 7px
-	border: 1px solid #eae8f0
-	border-radius: 17px
-	background: #fbfaff
-	transition: border-color 160ms ease, box-shadow 160ms ease
+	gap: 8px
+	padding: 6px
+	border: 1px solid $color-line
+	border-radius: 8px
+	background: $color-surface-input
+	transition: border-color 150ms ease
 
 	&:focus-within
-		border-color: rgba($color-purple, 0.55)
-		box-shadow: 0 0 0 4px rgba($color-purple, 0.09)
+		border-color: $color-green-dark
 
 	&__field
 		display: flex
 		min-width: 0
 		flex: 1
 		align-items: center
-		gap: 11px
-		padding: 0 10px
+		gap: 10px
+		padding: 0 9px
 
 	&__plus
 		display: grid
-		width: 27px
-		height: 27px
-		flex: 0 0 27px
+		width: 25px
+		height: 25px
+		flex: 0 0 25px
 		place-items: center
-		border-radius: 9px
-		background: $color-lilac
-		color: $color-purple
+		border: 1px solid $color-line
+		border-radius: 5px
+		background: $color-surface-raised
+		color: $color-green
 		font-size: 1.25rem
 		font-weight: 500
 		line-height: 1
@@ -37,54 +37,51 @@
 	&__input
 		width: 100%
 		min-width: 0
-		height: 43px
+		height: 42px
 		border: 0
 		outline: 0
 		background: transparent
 		color: $color-ink
-		font-size: 0.88rem
+		font-size: 0.9rem
 
 		&::placeholder
-			color: #aaa6b6
+			color: $color-muted
 
 		&:focus-visible
 			outline: 0
 
 	&__submit
 		display: inline-flex
-		min-height: 43px
+		min-height: 42px
 		flex: 0 0 auto
 		align-items: center
 		justify-content: center
-		gap: 13px
-		padding: 0 17px
+		gap: 12px
+		padding: 0 16px
 		border: 0
-		border-radius: 12px
-		background: $color-purple
-		box-shadow: 0 5px 12px rgba($color-purple, 0.2)
-		color: $color-white
+		border-radius: 5px
+		background: $color-green
+		color: $color-on-green
 		font-size: 0.82rem
 		font-weight: 700
-		transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease
+		transition: background 150ms ease
 
 		&:hover
-			transform: translateY(-1px)
-			background: $color-purple-dark
-			box-shadow: 0 7px 16px rgba($color-purple, 0.25)
+			background: #c8e5a3
 
 		&:active
-			transform: translateY(0)
+			background: $color-green-dark
 
 	&__arrow
 		font-size: 1rem
-		transition: transform 160ms ease
+		transition: transform 150ms ease
 
 	&__submit:hover &__arrow
 		transform: translateX(2px)
 
 @media (max-width: 420px)
 	.todo-form
-		gap: 5px
+		gap: 4px
 		padding: 5px
 
 		&__field
@@ -93,5 +90,5 @@
 
 		&__submit
 			gap: 7px
-			padding: 0 12px
+			padding: 0 11px
 			font-size: 0.75rem

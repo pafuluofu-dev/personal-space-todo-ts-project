@@ -2,6 +2,10 @@
 
 A calm, responsive todo list built with React, TypeScript, Vite, and Sass.
 
+## Design note
+
+The visual design was generated with AI assistance to speed up development; the rest of the code was written by me.
+
 ## Features
 
 - Add tasks using the button or Enter key

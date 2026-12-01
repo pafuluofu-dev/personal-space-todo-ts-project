@@ -4,18 +4,16 @@
 	display: flex
 	min-height: 66px
 	align-items: center
-	gap: 13px
-	padding: 12px 14px
+	gap: 12px
+	padding: 12px 13px
 	border: 1px solid $color-line
-	border-radius: 16px
-	background: $color-white
-	box-shadow: 0 3px 8px rgba(42, 34, 72, 0.025)
-	transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease
+	border-radius: 7px
+	background: $color-surface-raised
+	transition: border-color 150ms ease, background 150ms ease
 
 	&:hover
-		transform: translateY(-1px)
-		border-color: #e1dcf0
-		box-shadow: 0 7px 16px rgba(42, 34, 72, 0.06)
+		border-color: $color-green-dark
+		background: #1d2a20
 
 	&__check
 		position: relative
@@ -39,15 +37,15 @@
 		width: 20px
 		height: 20px
 		place-items: center
-		border: 1.5px solid #d5d1e0
-		border-radius: 7px
-		background: $color-white
+		border: 1px solid #758276
+		border-radius: 4px
+		background: $color-surface
 		transition: background 160ms ease, border-color 160ms ease
 
 		&::after
 			width: 5px
 			height: 9px
-			border: solid $color-white
+			border: solid $color-on-green
 			border-width: 0 2px 2px 0
 			content: ''
 			opacity: 0
@@ -61,7 +59,7 @@
 			opacity: 1
 
 	&__checkbox:focus-visible + &__checkmark
-		outline: 3px solid rgba($color-purple, 0.25)
+		outline: 2px solid $color-green
 		outline-offset: 3px
 
 	&__title
@@ -69,7 +67,7 @@
 		flex: 1
 		overflow-wrap: anywhere
 		color: $color-ink
-		font-size: 0.88rem
+		font-size: 0.9rem
 		line-height: 1.45
 
 	&__mark
@@ -80,23 +78,23 @@
 		place-items: center
 		padding: 0
 		border: 0
-		border-radius: 10px
+		border-radius: 5px
 		background: transparent
-		color: #aaa6b6
+		color: $color-muted
 		font-size: 1.25rem
 		cursor: pointer
-		transition: background 160ms ease, color 160ms ease
+		transition: background 150ms ease, color 150ms ease
 
 		&:hover
-			background: #f5f2ff
-			color: $color-purple-dark
+			background: $color-green-soft
+			color: $color-green
 
 		&:focus-visible
-			outline: 3px solid rgba($color-purple, 0.25)
+			outline: 2px solid $color-green
 			outline-offset: 2px
 
 	&--completed
 		.todo-item__title
-			color: #aaa6b6
+			color: $color-muted
 			text-decoration: line-through
-			text-decoration-color: #c9c4d2
+			text-decoration-color: #748174
