@@ -4,6 +4,9 @@
     "target": "es2023",
     "lib": ["ES2023", "DOM"],
     "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    },
     "ignoreDeprecations": "6.0",
     "module": "esnext",
     "types": ["vite/client"],

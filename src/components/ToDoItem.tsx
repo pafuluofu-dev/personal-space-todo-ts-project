@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react';
-import type { ITodo } from '../types';
+import type { Todo } from '@/types';
 
-interface ToDoItemProps extends ITodo {
-	onToggle: (id: ITodo['id']) => void;
-	onRemove: (id: ITodo['id']) => void;
+interface ToDoItemProps extends Todo {
+	onToggle: (id: Todo['id']) => void;
+	onRemove: (id: Todo['id']) => void;
 }
 
 const ToDoItem = ({
@@ -14,8 +14,7 @@ const ToDoItem = ({
 	onRemove,
 }: ToDoItemProps): ReactElement => {
 	return (
-		<li
-			className={`todo-item${completed ? ' todo-item--completed' : ''}`}>
+		<li className={`todo-item${completed ? ' todo-item--completed' : ''}`}>
 			<label className='todo-item__check'>
 				<input
 					className='todo-item__checkbox'

@@ -1,12 +1,18 @@
 import type { ChangeEvent } from 'react';
 
-interface NewTodoFormProps {
+interface NewItemProps {
 	value: string;
+	placeholder?: string;
 	onChange: (event: ChangeEvent<HTMLInputElement>) => void;
 	handleClick: () => void;
 }
 
-const NewTodoForm = ({ value, onChange, handleClick }: NewTodoFormProps) => {
+const NewItem = ({
+	value,
+	onChange,
+	handleClick,
+	placeholder = 'Write down the next thing…',
+}: NewItemProps) => {
 	return (
 		<form
 			className='todo-form'
@@ -23,7 +29,7 @@ const NewTodoForm = ({ value, onChange, handleClick }: NewTodoFormProps) => {
 				<input
 					className='todo-form__input'
 					type='text'
-					placeholder='Write down the next thing…'
+					placeholder={placeholder}
 					aria-label='New todo'
 					value={value}
 					onChange={onChange}
@@ -43,4 +49,4 @@ const NewTodoForm = ({ value, onChange, handleClick }: NewTodoFormProps) => {
 	);
 };
 
-export default NewTodoForm;
+export default NewItem;
