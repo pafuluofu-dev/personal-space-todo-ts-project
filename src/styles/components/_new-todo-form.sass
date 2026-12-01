@@ -1,24 +1,66 @@
 @use '../tokens' as *
 
 .todo-form
-	display: flex
-	gap: 8px
-	padding: 6px
-	border: 1px solid $color-line
-	border-radius: 8px
-	background: $color-surface-input
-	transition: border-color 150ms ease
+	position: relative
+	display: grid
+	gap: 11px
+	margin-top: 26px
 
-	&:focus-within
-		border-color: $color-green-dark
+	&__label
+		color: $color-muted
+		font-family: $font-chalk
+		font-size: 0.9rem
+		font-weight: 600
 
 	&__field
-		display: flex
+		border: 1px solid rgba(241, 243, 235, 0.72)
+		border-radius: 3px
+		background: rgba(255, 255, 255, 0.025)
+		transition: border-color 150ms ease
+
+		&:focus-within
+			border-color: $color-green
+
+	&__input
+		width: 100%
 		min-width: 0
-		flex: 1
+		height: 52px
+		padding: 0 14px
+		border: 0
+		outline: 0
+		background: transparent
+		color: $color-ink
+		font-family: $font-chalk
+		font-size: 0.95rem
+
+		&::placeholder
+			color: #a7aaa1
+
+		&:focus-visible
+			outline: 0
+
+	&__submit
+		display: flex
+		min-height: 50px
 		align-items: center
 		gap: 10px
-		padding: 0 9px
+		padding: 0 14px
+		border: 1px solid rgba(241, 243, 235, 0.72)
+		border-radius: 3px
+		background: rgba(255, 255, 255, 0.045)
+		color: $color-ink
+		font-family: $font-chalk
+		font-size: 0.9rem
+		font-weight: 600
+		transition: border-color 150ms ease, color 150ms ease, background 150ms ease
+
+		&:hover
+			border-color: $color-green
+			background: rgba(191, 220, 146, 0.08)
+			color: $color-green
+
+		&:active
+			background: rgba(191, 220, 146, 0.14)
 
 	&__plus
 		display: grid
@@ -26,69 +68,17 @@
 		height: 25px
 		flex: 0 0 25px
 		place-items: center
-		border: 1px solid $color-line
-		border-radius: 5px
-		background: $color-surface-raised
-		color: $color-green
-		font-size: 1.25rem
-		font-weight: 500
+		border: 1px solid currentColor
+		border-radius: 50%
+		font-family: $font-sans
+		font-size: 1.1rem
+		font-weight: 400
 		line-height: 1
 
-	&__input
-		width: 100%
-		min-width: 0
-		height: 42px
-		border: 0
-		outline: 0
-		background: transparent
-		color: $color-ink
-		font-size: 0.9rem
-
-		&::placeholder
-			color: $color-muted
-
-		&:focus-visible
-			outline: 0
-
-	&__submit
-		display: inline-flex
-		min-height: 42px
-		flex: 0 0 auto
-		align-items: center
-		justify-content: center
-		gap: 12px
-		padding: 0 16px
-		border: 0
-		border-radius: 5px
-		background: $color-green
-		color: $color-on-green
-		font-size: 0.82rem
-		font-weight: 700
-		transition: background 150ms ease
-
-		&:hover
-			background: #c8e5a3
-
-		&:active
-			background: $color-green-dark
-
 	&__arrow
+		margin-left: auto
 		font-size: 1rem
 		transition: transform 150ms ease
 
 	&__submit:hover &__arrow
-		transform: translateX(2px)
-
-@media (max-width: 420px)
-	.todo-form
-		gap: 4px
-		padding: 5px
-
-		&__field
-			gap: 8px
-			padding: 0 5px
-
-		&__submit
-			gap: 7px
-			padding: 0 11px
-			font-size: 0.75rem
+		transform: translateX(3px)

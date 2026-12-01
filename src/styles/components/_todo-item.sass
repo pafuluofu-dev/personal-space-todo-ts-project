@@ -2,45 +2,52 @@
 
 .todo-item
 	display: flex
-	min-height: 66px
+	min-height: 62px
 	align-items: center
 	gap: 12px
-	padding: 12px 13px
-	border: 1px solid $color-line
-	border-radius: 7px
-	background: $color-surface-raised
+	padding: 10px 12px
+	border: 1px solid rgba(241, 243, 235, 0.68)
+	border-radius: 3px
+	background: rgba(255, 255, 255, 0.025)
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.055) inset
 	transition: border-color 150ms ease, background 150ms ease
 
+	&:nth-child(odd)
+		transform: rotate(0.25deg)
+
+	&:nth-child(even)
+		transform: rotate(-0.2deg)
+
 	&:hover
-		border-color: $color-green-dark
-		background: #1d2a20
+		border-color: $color-green
+		background: rgba(191, 220, 146, 0.045)
 
 	&__check
 		position: relative
 		display: grid
-		width: 22px
-		height: 22px
-		flex: 0 0 22px
+		width: 23px
+		height: 23px
+		flex: 0 0 23px
 		place-items: center
 		cursor: pointer
 
 	&__checkbox
 		position: absolute
-		width: 22px
-		height: 22px
+		width: 23px
+		height: 23px
 		margin: 0
 		opacity: 0
 		cursor: pointer
 
 	&__checkmark
 		display: grid
-		width: 20px
-		height: 20px
+		width: 21px
+		height: 21px
 		place-items: center
-		border: 1px solid #758276
-		border-radius: 4px
-		background: $color-surface
-		transition: background 160ms ease, border-color 160ms ease
+		border: 1px solid rgba(241, 243, 235, 0.84)
+		border-radius: 50%
+		background: transparent
+		transition: border-color 150ms ease, background 150ms ease
 
 		&::after
 			width: 5px
@@ -67,7 +74,8 @@
 		flex: 1
 		overflow-wrap: anywhere
 		color: $color-ink
-		font-size: 0.9rem
+		font-family: $font-chalk
+		font-size: 0.92rem
 		line-height: 1.45
 
 	&__mark
@@ -78,7 +86,7 @@
 		place-items: center
 		padding: 0
 		border: 0
-		border-radius: 5px
+		border-radius: 50%
 		background: transparent
 		color: $color-muted
 		font-size: 1.25rem
@@ -97,4 +105,4 @@
 		.todo-item__title
 			color: $color-muted
 			text-decoration: line-through
-			text-decoration-color: #748174
+			text-decoration-color: #9da196

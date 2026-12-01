@@ -20,13 +20,14 @@ const NewItem = ({
 				event.preventDefault();
 				handleClick();
 			}}>
-			<label className='todo-form__field'>
-				<span
-					className='todo-form__plus'
-					aria-hidden='true'>
-					+
-				</span>
+			<label
+				className='todo-form__label'
+				htmlFor='new-todo-title'>
+				Title
+			</label>
+			<div className='todo-form__field'>
 				<input
+					id='new-todo-title'
 					className='todo-form__input'
 					type='text'
 					placeholder={placeholder}
@@ -34,11 +35,16 @@ const NewItem = ({
 					value={value}
 					onChange={onChange}
 				/>
-			</label>
+			</div>
 			<button
 				className='todo-form__submit'
 				type='submit'>
-				<span>Add task</span>
+				<span
+					className='todo-form__plus'
+					aria-hidden='true'>
+					+
+				</span>
+				<span>Add to list</span>
 				<span
 					className='todo-form__arrow'
 					aria-hidden='true'>

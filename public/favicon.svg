@@ -2,8 +2,18 @@
 Copyright (c) 2026 Lucide Icons and Contributors.
 Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none">
-	<rect x="1" y="1" width="22" height="22" rx="5" fill="#141d17" stroke="#2d3b30" />
-	<g stroke="#b9d98e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+	<rect
+		x="1"
+		y="1"
+		width="22"
+		height="22"
+		rx="5"
+		fill="#141d17"
+		stroke="#e8e7df"
+		stroke-opacity=".72"
+		stroke-width=".8"
+	/>
+	<g stroke="#e8e7df" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
 		<path d="M13 6h6" />
 		<path d="M13 12h6" />
 		<path d="M13 18h6" />

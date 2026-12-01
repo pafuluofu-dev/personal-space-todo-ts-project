@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import '@fontsource/architects-daughter/400.css';
 import '@/styles/main.sass';
 import App from '@/App';
 import { Provider } from 'react-redux';
